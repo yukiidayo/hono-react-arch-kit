@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   'uiはdomainなしprimitivesのみにし、domainや表示データは props で受け取れ。詳細: docs/rules/web-no-ui-depends-feature.md';
 
@@ -15,7 +16,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     if (!filename.includes('app/components/ui/')) return {};
     return {
       ImportDeclaration(node) {

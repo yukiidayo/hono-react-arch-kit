@@ -9,12 +9,14 @@ app/features/<feature>/
 ├─ api/dto/        # 外部形式 (snake_caseはここだけ)
 ├─ api/mappers/    # DTO⇔model変換
 ├─ mock/           # contracts実装
-├─ hooks/          # 1hook=1操作
+├─ hooks/          # 1hook=1操作 (use*)
 ├─ model/          # React/Router非依存
 ├─ components/     # .tsxのみ
 ├─ pages/          # 表示と入力のみ
 └─ test/
 ```
+
+`index.ts` の再輸出（barrel）は置かない（feature 直下・`app/components/` 配下とも）。参照する側はファイルを名指しする。共有したくなったものは `app/features/shared/` へ上げ、共有 component は `app/components/ui/` の primitive のみ。
 
 ## 依存方向
 
@@ -29,4 +31,4 @@ http/mock → contracts、dto/mappers → model
 - 判断が要る目安のみ残す:
   - `PageLayout`は`routes/`のみ
   - 初期表示は`clientLoader`、更新のみhooks
-  - 上限目安: `hooks>200行/pages>200行`で分割
+  - 1ファイル200行・1関数80行・分岐10を上限とする（`arch.configs.recommended`が配る）

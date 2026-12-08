@@ -1,4 +1,4 @@
-import { isIn, reportOnImport } from './_helper.js';
+import { relPath, isIn, reportOnImport } from './_helper.js';
 
 const SOLUTION =
   'domainから他層importを消し、契約は domain/interfaces に定義してDIで注入せよ。詳細: docs/rules/api-no-domain-depends-infra.md';
@@ -20,7 +20,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     if (!isIn(filename, 'src/domain/')) return {};
     return {
       ImportDeclaration(node) {

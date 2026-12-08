@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   'app配下間のimportは原則 ~/ alias を使え (例: ~/features/todos/model/todo)。詳細: docs/rules/common-no-deep-relative.md';
 
@@ -15,9 +16,9 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     // api templateはaliasなし相対運用。web(app/)のみ対象
-    if (!filename.includes('/app/')) return {};
+    if (!filename.startsWith('app/')) return {};
     return {
       ImportDeclaration(node) {
         const source = node.source && node.source.value;

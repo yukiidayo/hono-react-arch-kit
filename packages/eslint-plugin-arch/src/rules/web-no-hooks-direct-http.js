@@ -1,4 +1,4 @@
-import { isIn, reportOnImport } from './_helper.js';
+import { relPath, isIn, reportOnImport } from './_helper.js';
 
 const SOLUTION =
   'hooksは api/contracts に依存し、具体実装(http/mock)は引数で受け取れ。詳細: docs/rules/web-no-hooks-direct-http.md';
@@ -17,7 +17,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     if (!isIn(filename, '/hooks/')) return {};
     if (!isIn(filename, 'app/features/')) return {};
     return {

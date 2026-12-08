@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   'template の config/ は env のみ許可。案件固有の設定は必要な案件側で追加せよ。詳細: docs/rules/web-no-config-bloat.md';
 
@@ -15,8 +16,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    const fileMatch = filename.match(/\/app\/config\/([^/.]+)/);
+    const filename = relPath(context);
+    const fileMatch = filename.match(/^app\/config\/([^/.]+)/);
     if (fileMatch && fileMatch[1] !== 'env') {
       return {
         Program(node) {
