@@ -21,7 +21,12 @@ export default {
     if (!isIn(filename, 'src/presentation/')) return {};
     return {
       ImportDeclaration(node) {
-        reportOnImport(context, node, /drizzle|getDb|d1/i, 'violation');
+        reportOnImport(
+          context,
+          node,
+          /(^|\/)drizzle(-orm)?(\/|$)|(^|\/)getDb(\.|\/|$)|(^|\/)d1(\.|\/|$)/i,
+          'violation',
+        );
       },
     };
   },

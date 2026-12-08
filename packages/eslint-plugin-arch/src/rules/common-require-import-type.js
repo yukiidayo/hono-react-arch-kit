@@ -20,13 +20,25 @@ export default {
         const source = node.source && node.source.value;
         if (typeof source !== 'string') return;
         if (node.importKind === 'type') return;
-        if (/\/types$|DTO|Dto$|Api$/.test(source)) {
-          const hasOnlyTypeSpecifiers = node.specifiers.every(
-            s => s.type === 'ImportSpecifier' && s.importKind === 'type',
-          );
-          if (node.specifiers.length > 0 && hasOnlyTypeSpecifiers) {
-            context.report({ node, messageId: 'violation', data: { source } });
-          }
+        if (node.specifiers.length === 0) return;
+
+        const hasOnlyInlineTypeSpecifiers = node.specifiers.every(
+          s => s.type === 'ImportSpecifier' && s.importKind === 'type',
+        );
+        if (hasOnlyInlineTypeSpecifiers) {
+          context.report({ node, messageId: 'violation', data: { source } });
+          return;
+        }
+
+        const cleanSource = source.replace(/\.(js|ts|tsx)$/, '');
+        const isTypeModule = /\/types$|DTO$|Dto$|Api$|\/dto\/|\/contracts\//.test(cleanSource);
+        const allTypeLikeSpecifiers = node.specifiers.every(
+          s =>
+            s.type === 'ImportSpecifier' &&
+            (s.importKind === 'type' || /^[A-Z]/.test(s.imported?.name ?? '')),
+        );
+        if (isTypeModule && allTypeLikeSpecifiers) {
+          context.report({ node, messageId: 'violation', data: { source } });
         }
       },
     };

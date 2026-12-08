@@ -44,33 +44,16 @@ export const rules = {
   'common-require-import-type': commonRequireImportType,
 };
 
-export const configs = {
-  recommended: {
-    plugins: ['arch'],
-    rules: {
-      'arch/api-no-domain-depends-infra': 'error',
-      'arch/api-no-application-depends-infra-impl': 'error',
-      'arch/api-no-dto-in-repository': 'error',
-      'arch/api-controller-only-valid': 'error',
-      'arch/api-no-string-error-match': 'error',
-      'arch/api-no-direct-db-in-presentation': 'error',
-      'arch/web-no-pages-direct-http-dto': 'error',
-      'arch/web-no-hooks-direct-http': 'error',
-      'arch/web-no-model-react-import': 'error',
-      'arch/web-no-cross-feature-deep-import': 'error',
-      'arch/web-no-routes-logic': 'error',
-      'arch/web-components-tsx-only': 'error',
-      'arch/web-no-direct-mock-in-page': 'error',
-      'arch/web-no-ui-depends-feature': 'error',
-      'arch/web-no-app-hooks': 'error',
-      'arch/web-no-app-types': 'error',
-      'arch/web-no-app-utils': 'error',
-      'arch/web-no-lib-bloat': 'error',
-      'arch/web-no-config-bloat': 'error',
-      'arch/common-no-deep-relative': 'error',
-      'arch/common-require-import-type': 'error',
-    },
-  },
+const plugin = { rules, configs: {} };
+
+const recommendedRules = Object.fromEntries(
+  Object.keys(rules).map(name => [`arch/${name}`, 'error']),
+);
+
+plugin.configs.recommended = {
+  plugins: { arch: plugin },
+  rules: recommendedRules,
 };
 
-export default { rules, configs };
+export const configs = plugin.configs;
+export default plugin;

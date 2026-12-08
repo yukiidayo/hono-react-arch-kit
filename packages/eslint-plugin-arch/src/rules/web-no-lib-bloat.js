@@ -17,11 +17,20 @@ export default {
     schema: [],
   },
   create(context) {
+    const filename = context.filename.replace(/\\/g, '/');
+    const fileMatch = filename.match(/\/app\/lib\/([^/.]+)/);
+    if (fileMatch && !ALLOWED.has(fileMatch[1])) {
+      return {
+        Program(node) {
+          context.report({ node, messageId: 'violation', data: { source: fileMatch[1] } });
+        },
+      };
+    }
     return {
       ImportDeclaration(node) {
         const source = node.source && node.source.value;
         if (typeof source !== 'string') return;
-        const m = source.match(/~\/lib\/([^./]+)/);
+        const m = source.match(/(?:~\/|\/app\/|\.\.?\/)lib\/([^./]+)/);
         if (!m) return;
         if (!ALLOWED.has(m[1])) {
           context.report({ node: node.source, messageId: 'violation', data: { source: m[1] } });

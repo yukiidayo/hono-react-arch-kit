@@ -19,12 +19,11 @@ export default {
   create(context) {
     const filename = context.filename.replace(/\\/g, '/');
     const isRepo =
-      isIn(filename, 'domain/interfaces/repositories') ||
-      isIn(filename, 'infrastructure/repositories');
+      isIn(filename, 'domain/interfaces/') || isIn(filename, 'infrastructure/repositories/');
     if (!isRepo) return {};
     return {
       ImportDeclaration(node) {
-        reportOnImport(context, node, /application\/dto|\/dto\//, 'violation');
+        reportOnImport(context, node, /(^|\/)(application\/)?dto(\/|$)/, 'violation');
       },
     };
   },

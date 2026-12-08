@@ -26,7 +26,7 @@ export default {
       ImportDeclaration(node) {
         const source = node.source && node.source.value;
         if (typeof source !== 'string') return;
-        if (source.includes('/mock/') || source.includes('mock-')) {
+        if (/(^|\/)mock(\/|$)/.test(source)) {
           context.report({ node: node.source, messageId: 'violation' });
         }
       },

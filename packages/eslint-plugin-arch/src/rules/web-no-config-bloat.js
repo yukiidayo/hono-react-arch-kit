@@ -15,11 +15,20 @@ export default {
     schema: [],
   },
   create(context) {
+    const filename = context.filename.replace(/\\/g, '/');
+    const fileMatch = filename.match(/\/app\/config\/([^/.]+)/);
+    if (fileMatch && fileMatch[1] !== 'env') {
+      return {
+        Program(node) {
+          context.report({ node, messageId: 'violation', data: { source: fileMatch[1] } });
+        },
+      };
+    }
     return {
       ImportDeclaration(node) {
         const source = node.source && node.source.value;
         if (typeof source !== 'string') return;
-        const m = source.match(/~\/config\/([^./]+)/);
+        const m = source.match(/(?:~\/|\/app\/|\.\.?\/)config\/([^./]+)/);
         if (!m) return;
         if (m[1] !== 'env') {
           context.report({ node: node.source, messageId: 'violation', data: { source: m[1] } });

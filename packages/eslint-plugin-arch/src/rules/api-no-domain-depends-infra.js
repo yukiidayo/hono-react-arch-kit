@@ -27,7 +27,7 @@ export default {
         reportOnImport(
           context,
           node,
-          /application|infrastructure|presentation|hono|drizzle-orm|drizzle/,
+          /(^|\/)(application|infrastructure|presentation)(\/|$)|^hono(\/|$)|^@hono\/|^drizzle(-orm)?(\/|$)/,
           'violation',
         );
       },

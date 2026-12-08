@@ -12,15 +12,17 @@
     "packages/eslint-plugin-arch"
   ],
   "scripts": {
-    "check": "npm run format:check --workspaces --if-present && npm run lint --workspaces --if-present && npm run typecheck --workspaces --if-present",
+    "check": "npm run format:check && npm run lint && npm run check --workspaces --if-present && npm run actions:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings=0",
+    "actions:check": "node scripts/check-actions.mjs",
     "test": "npm test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "create": "node scripts/create.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.4",
     "eslint": "^9.39.4",
     "prettier": "^3.9.10",
     "typescript": "^5.9.2"
