@@ -1,0 +1,28 @@
+{
+  "name": "hono-react-arch-kit",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "templates/api",
+    "templates/web",
+    "packages/eslint-plugin-arch"
+  ],
+  "scripts": {
+    "check": "npm run format:check --workspaces --if-present && npm run lint --workspaces --if-present && npm run typecheck --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0",
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "create": "node scripts/create.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.4",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.2"
+  }
+}

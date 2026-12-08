@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.wrangler/
+.react-router/
+.tmp-*/
+*.log
+.DS_Store
+.idea/
