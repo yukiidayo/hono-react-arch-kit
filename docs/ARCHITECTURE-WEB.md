@@ -33,3 +33,14 @@ http/mock → contracts、dto/mappers → model
 - 初期表示は`clientLoader`、更新のみhooks
 - route雛形に`ErrorBoundary`必須
 - 上限目安: `hooks>200行/pages>200行`で分割
+- mock生成は`routes/`か`test/`に集約。`pages/hooks`直生成禁止
+
+## 置かないリスト (lintで落とす)
+
+| 場所                                             | 代わりに                                                                              |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `app/hooks/` 禁止 (`web-no-app-hooks`)           | `features/<f>/hooks`か`ui`/`lib`へ。`useManagementMutation`級のドメイン物は持ち込むな |
+| `app/types/` 禁止 (`web-no-app-types`)           | `model/`同居が原則。2 feature以上で使う物だけ理由付き昇格                             |
+| `app/utils/` 禁止 (`web-no-app-utils`)           | `lib/`か`config/`へ二分                                                               |
+| `app/lib/`は4件のみ (`web-no-lib-bloat`)         | `api-client,api-client-error,client-error,cn`のみ。残りは案件側で足す                 |
+| `app/config/`は`env`のみ (`web-no-config-bloat`) | `app/permissions/routes`は案件固有で持ち込むな                                        |

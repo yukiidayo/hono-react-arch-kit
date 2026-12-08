@@ -26,6 +26,7 @@
     "@typescript-eslint/parser": "^8.69.0",
     "eslint": "^9.35.0",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-arch": "file:../../packages/eslint-plugin-arch",
     "prettier": "^3.9.6",
     "typescript": "^5.9.2",
     "vitest": "^4.1.11",
