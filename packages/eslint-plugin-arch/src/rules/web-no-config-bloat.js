@@ -1,14 +1,16 @@
+const SOLUTION =
+  'template の config/ は env のみ許可。案件固有の設定は必要な案件側で追加せよ。詳細: docs/rules/web-no-config-bloat.md';
+
 /** web-no-config-bloat: configはenvのみ許可 */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'configはenvのみ許可',
-      solution:
-        'templateのconfig/はenvのみ。app/permissions/routes/storageKeysは案件固有で持ち込むな。詳細: docs/rules/web-no-config-bloat.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'config/{{source}}はtemplate外。案件側で足せ。',
+      violation: `config/{{source}}はtemplate外。${SOLUTION}`,
     },
     schema: [],
   },

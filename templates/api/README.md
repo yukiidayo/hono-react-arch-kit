@@ -1,9 +1,11 @@
 # api template
 
-最小Hono。God-routerにしない見本。
+Hono + OpenAPIHono 最小テンプレート。
 
-- `src/index.ts`はentrypointのみ
-- ルートは`presentation/routes/*`の`registerXxxRoutes`に分割
-- controllerは`c.req.valid()`のみ。独自safeParse禁止
-- エラーはcode付き+`switch(error.code)`のみ。文字列マッチ禁止
-- `I*`は`domain/interfaces`に置く
+- 設計・配置: `docs/ARCHITECTURE-API.md`
+- 境界ルール: `eslint-plugin-arch`（`npm run check` で検証）
+
+```bash
+npm run dev
+npm run check && npm test && npm run build
+```

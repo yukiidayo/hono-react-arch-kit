@@ -1,16 +1,18 @@
 import { isIn } from './_helper.js';
 
+const SOLUTION =
+  'OpenAPI route schema に寄せ、controller は c.req.valid() のみを使え。詳細: docs/rules/api-controller-only-valid.md';
+
 /** api-controller-only-valid: controllerはc.req.valid()のみ。独自safeParse禁止 */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'controllerはc.req.valid()のみ受け取る',
-      solution:
-        'openapi route schemaに寄せ、controller内でのsafeParse/query直読みを消せ。TeamController独自schemaはNG例。詳細: docs/rules/api-controller-only-valid.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'controllerで独自バリデーション "{{found}}" 禁止。c.req.valid()を使え。',
+      violation: `controllerで独自バリデーション "{{found}}" 禁止。${SOLUTION}`,
     },
     schema: [],
   },

@@ -1,14 +1,16 @@
+const SOLUTION =
+  '他feature内部(model/api/hooks)を直接importせず、相手featureの公開 index.ts 経由にせよ。詳細: docs/rules/web-no-cross-feature-deep-import.md';
+
 /** web-no-cross-feature-deep-import: Feature間は公開index経由のみ */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'Feature間直参照禁止。公開index経由のみ',
-      solution:
-        '他featureの内部(model/api/hooks直import)をやめ、相手のindex.ts公開面を使え。共通型はapp/typesへ昇格。例: management-table-sortはapp/typesへ。詳細: docs/rules/web-no-cross-feature-deep-import.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: '他feature深部 "{{source}}" 直参照禁止。公開index経由かapp/typesへ昇格せよ。',
+      violation: `他feature深部 "{{source}}" 直参照禁止。${SOLUTION}`,
     },
     schema: [],
   },

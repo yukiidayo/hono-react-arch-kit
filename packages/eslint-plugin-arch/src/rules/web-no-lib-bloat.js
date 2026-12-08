@@ -1,3 +1,6 @@
+const SOLUTION =
+  'template の lib/ は api-client, api-client-error, client-error, cn のみ許可。案件固有は必要な案件側で足せ。詳細: docs/rules/web-no-lib-bloat.md';
+
 /** web-no-lib-bloat: libは4件のみ許可 */
 const ALLOWED = new Set(['api-client', 'api-client-error', 'client-error', 'cn']);
 
@@ -6,11 +9,10 @@ export default {
     type: 'problem',
     docs: {
       description: 'libは4件のみ許可',
-      solution:
-        'templateのlib/はapi-client,api-client-error,client-error,cnのみ。theme/resize-image/page-title等は案件側で足せ。詳細: docs/rules/web-no-lib-bloat.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'lib/{{source}}はtemplate外。案件側で足せ。',
+      violation: `lib/{{source}}はtemplate外。${SOLUTION}`,
     },
     schema: [],
   },

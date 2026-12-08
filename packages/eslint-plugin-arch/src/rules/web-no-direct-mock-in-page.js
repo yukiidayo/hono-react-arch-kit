@@ -1,14 +1,16 @@
+const SOLUTION =
+  'mockの生成は routes/ または test/ に集約し、page/hooksは props や引数で受け取れ。詳細: docs/rules/web-no-direct-mock-in-page.md';
+
 /** web-no-direct-mock-in-page: mock生成はroute/testに集約。page/hooks直呼び禁止 */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'pages/components/hooksからmock直import禁止',
-      solution:
-        'mockの生成はroutesまたはtestに集約し、pageはpropsで受け取れ。例: routeでcreateMockTodoQueryApiして<TodoListPage api={api}/>。詳細: docs/rules/web-no-direct-mock-in-page.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'mock直参照禁止。routeで生成してprops注入せよ。',
+      violation: `mock直参照禁止。${SOLUTION}`,
     },
     schema: [],
   },

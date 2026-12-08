@@ -1,16 +1,18 @@
 import { isIn, reportOnImport } from './_helper.js';
 
+const SOLUTION =
+  'Repositoryの入出力はdomain型にし、DTO⇔domain変換は application service で行え。詳細: docs/rules/api-no-dto-in-repository.md';
+
 /** api-no-dto-in-repository: RepositoryはDTOを受け取らない */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'RepositoryはDTOを受け取らない',
-      solution:
-        'Repositoryの入出力はdomain型にせよ。DTO→domain変換はapplication serviceで行う。詳細: docs/rules/api-no-dto-in-repository.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'RepositoryでDTO "{{source}}" をimport禁止。domain型を使え。',
+      violation: `RepositoryでDTO "{{source}}" をimport禁止。${SOLUTION}`,
     },
     schema: [],
   },

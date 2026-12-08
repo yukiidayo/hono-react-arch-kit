@@ -1,14 +1,16 @@
+const SOLUTION =
+  'code付きErrorクラス (例: TodoNotFoundError) を使い、switch(error.code) / instanceof で分岐せよ。詳細: docs/rules/api-no-string-error-match.md';
+
 /** api-no-string-error-match: message文字列分岐禁止 */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'error.message文字列分岐禁止。code付きError+switchのみ',
-      solution:
-        'AdminNotificationCommandError{code}のようにcode付きクラス化し、controllerはswitch(error.code)で分岐せよ。includes(UNIQUE/FOREIGN KEY)はforeignKeyErrorに統一。詳細: docs/rules/api-no-string-error-match.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'error.messageの文字列分岐禁止。code付きErrorを使え。',
+      violation: `error.messageの文字列分岐禁止。${SOLUTION}`,
     },
     schema: [],
   },

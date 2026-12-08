@@ -1,9 +1,11 @@
 # web template
 
-最小RR7。境界の見本。
+React Router v7 (SPA) 最小テンプレート。
 
-- `pages/components`は`api/http,dto`直参照禁止
-- `hooks`は`contracts`のみ
-- `model`はReact/Router禁止
-- Feature間は公開`index.ts`経由のみ
-- `routes/`はloader/action/meta/ErrorBoundary+Page呼び出しのみ
+- 設計・配置: `docs/ARCHITECTURE-WEB.md`
+- 境界ルール: `eslint-plugin-arch`（`npm run check` で検証）
+
+```bash
+npm run dev
+npm run check && npm test && npm run build
+```

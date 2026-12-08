@@ -1,16 +1,18 @@
 import { isIn, reportOnImport } from './_helper.js';
 
+const SOLUTION =
+  'hooksは api/contracts に依存し、具体実装(http/mock)は引数で受け取れ。詳細: docs/rules/web-no-hooks-direct-http.md';
+
 /** web-no-hooks-direct-http */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'hooksはapi/http直参照禁止',
-      solution:
-        'hooksはapi/contractsに依存せよ。具体実装は引数で受け取る(factory)。詳細: docs/rules/web-no-hooks-direct-http.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'hooksで "{{source}}" 直参照禁止。contractsにせよ。',
+      violation: `hooksで "{{source}}" 直参照禁止。${SOLUTION}`,
     },
     schema: [],
   },

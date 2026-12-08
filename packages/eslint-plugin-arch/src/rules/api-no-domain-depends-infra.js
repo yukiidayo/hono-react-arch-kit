@@ -1,22 +1,21 @@
 import { isIn, reportOnImport } from './_helper.js';
 
+const SOLUTION =
+  'domainから他層importを消し、契約は domain/interfaces に定義してDIで注入せよ。詳細: docs/rules/api-no-domain-depends-infra.md';
+
 /**
  * api-no-domain-depends-infra
  * domainは他層・FWに依存しない。
- * 解決策: 契約はdomain/interfacesに置き、実装はDIで注入せよ。
- * docs: docs/rules/api-no-domain-depends-infra.md
  */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'domainはapplication/infrastructure/presentation/hono/drizzleに依存禁止',
-      solution:
-        'domainから他層importを消し、必要な契約はdomain/interfacesに定義してDIで注入せよ。詳細: docs/rules/api-no-domain-depends-infra.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation:
-        'domain層から "{{source}}" をimport禁止。契約はdomain/interfacesに置きDIで注入せよ。',
+      violation: `domain層から "{{source}}" をimport禁止。${SOLUTION}`,
     },
     schema: [],
   },

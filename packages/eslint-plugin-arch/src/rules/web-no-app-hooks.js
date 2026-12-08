@@ -1,14 +1,16 @@
+const SOLUTION =
+  'feature固有は features/<f>/hooks へ、汎用primitivesは ui/lib へ置け。詳細: docs/rules/web-no-app-hooks.md';
+
 /** web-no-app-hooks: app/hooks禁止。feature hooksに寄せよ */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'app/hooks禁止',
-      solution:
-        '共有に見えるhooksは所有者が曖昧になり逆流する。feature固有はfeatures/<f>/hooksへ、真に汎用はuiかlibへ置け。useManagementMutationは悪い例。詳細: docs/rules/web-no-app-hooks.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'app/hooks禁止。features/<f>/hooksかui/libへ寄せよ。',
+      violation: `app/hooks禁止。${SOLUTION}`,
     },
     schema: [],
   },

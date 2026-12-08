@@ -1,21 +1,15 @@
 # api-no-dto-in-repository
 
-## なぜ落とすか
+Repository の契約と実装は HTTP DTO に依存しない。
 
-境界を機械的に守るため。
+```ts
+// NG
+import type { TodoCreateRequestDTO } from '../../application/dto/TodoDTO';
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+import type { Todo } from '../../domain/entities/Todo';
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+Repository の入出力を domain 型に変更し、DTO ⇔ domain 変換は `application/services/` で行う。

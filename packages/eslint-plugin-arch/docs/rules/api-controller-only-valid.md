@@ -1,21 +1,15 @@
 # api-controller-only-valid
 
-## なぜ落とすか
+controller は OpenAPI route の検証結果のみを `c.req.valid()` で受け取る。
 
-境界を機械的に守るため。
+```ts
+// NG
+const body = schema.safeParse(await c.req.json());
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+const body = c.req.valid('json');
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+`presentation/openapi/` の route schema に寄せ、controller 内の `safeParse` / `c.req.query` / `c.req.param` を削除する。

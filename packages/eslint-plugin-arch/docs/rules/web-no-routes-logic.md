@@ -1,21 +1,15 @@
 # web-no-routes-logic
 
-## なぜ落とすか
+`routes/` で `fetch()` を直接呼ばず、API 通信を業務コードとして直書きしない。
 
-境界を機械的に守るため。
+```tsx
+// NG
+const res = await fetch('/api/todos');
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+const api = createHttpTodoQueryApi(apiGet);
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+HTTP 通信は feature の `api/http` に閉じ込め、`routes/` は `clientLoader` での注入と Page 呼び出しのみに留める。

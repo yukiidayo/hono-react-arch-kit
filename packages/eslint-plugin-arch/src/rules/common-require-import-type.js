@@ -1,14 +1,16 @@
+const SOLUTION =
+  '型のみのimportは import type { ... } from ... に分けよ。詳細: docs/rules/common-require-import-type.md';
+
 /** common-require-import-type: 型のみimportはimport typeに */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: '型のみimportはimport typeに',
-      solution:
-        'verbatimModuleSyntaxと併用し、型はimport typeで分けよ。例: import type { Todo } from ...。詳細: docs/rules/common-require-import-type.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: '型 "{{source}}" はimport typeを使え。',
+      violation: `型 "{{source}}" はimport typeを使え。${SOLUTION}`,
     },
     schema: [],
   },

@@ -1,21 +1,15 @@
 # api-no-string-error-match
 
-## なぜ落とすか
+`error.message` の文字列比較でエラー分岐しない。
 
-境界を機械的に守るため。
+```ts
+// NG
+if (error.message === 'Todo not found') { ... }
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+if (error instanceof TodoNotFoundError) { ... }
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+`code` プロパティ付き Error クラスを定義し、`instanceof` または `switch (error.code)` で分岐する。

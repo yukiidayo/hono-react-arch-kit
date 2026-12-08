@@ -1,21 +1,15 @@
 # web-components-tsx-only
 
-## なぜ落とすか
+`components/` 配下の `.ts` ファイルに JSX を置かない。
 
-境界を機械的に守るため。
+```ts
+// NG: components/renderTodo.ts
+export const renderTodo = () => <div />;
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK: components/TodoItem.tsx
+export function TodoItem() { return <div />; }
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+JSX を返す関数は `.tsx` にし、純粋関数・整形ロジックは `model/` か `lib/` へ移す。
