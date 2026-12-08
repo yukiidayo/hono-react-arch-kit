@@ -26,6 +26,6 @@ DI → Application / Infrastructure
 | `src/infrastructure/`           | 契約の実装。DTOを受け取らない                               |
 | `src/di/`                       | `repositories.ts/services.ts/controllers.ts`に分割。slice化 |
 
-## エラー
+## 境界はlintが正本
 
-- 文字列マッチ(`message ===`, `includes('UNIQUE')`)禁止。`code`付きErrorクラス + `switch(error.code)`のみ。
+- ルール本文は転記しない。`packages/eslint-plugin-arch/src/index.js`と`packages/eslint-plugin-arch/docs/rules/*.md`を見よ。

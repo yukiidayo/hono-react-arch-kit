@@ -20,8 +20,8 @@ npm test
 npm run build
 ```
 
-## 境界ルール (lintで落とす、skillは直さない)
+## 境界ルール (正本はlint)
 
-- API: `domain`は他層に依存しない。`application`はinfra実装に依存しない。RepositoryはDTOを受け取らない。controllerは`c.req.valid()`のみ。
-- Web: `pages/components`は`api/http,dto`直参照禁止。`hooks`は`contracts`のみ。`model`はReact/Router/snake_case禁止。Feature間は公開`index.ts`経由のみ。
-- lintエラーには解決策(solution)が付く。出力のリンク先手順で直す。
+- 境界違反はlintが落とす。skillは直さない。
+- ルール一覧と解決策は `packages/eslint-plugin-arch/src/index.js` と `packages/eslint-plugin-arch/docs/rules/*.md` を見よ。ここに転記しない。
+- lintエラー出力のsolution手順で直す。
