@@ -153,11 +153,16 @@ tester.run('api-no-direct-db-in-presentation', rules['api-no-direct-db-in-presen
   ],
 });
 
-tester.run('web-no-pages-direct-http-dto', rules['web-no-pages-direct-http-dto'], {
+tester.run('web-no-pages-direct-http', rules['web-no-pages-direct-http'], {
   valid: [
     {
       code: "import type { TodoQueryApi } from '../api/contracts/todo-query-api';",
       filename: '/repo/app/features/todos/pages/TodoListPage.tsx',
+    },
+    {
+      // DTO は web-no-dto-outside-mappers が見る。二重報告しない
+      code: "import type { TodoDto } from '../api/dto/todo-dto';",
+      filename: '/repo/app/features/todos/components/TodoList.tsx',
     },
   ],
   invalid: [
@@ -167,7 +172,7 @@ tester.run('web-no-pages-direct-http-dto', rules['web-no-pages-direct-http-dto']
       errors: [{ messageId: 'violation' }],
     },
     {
-      code: "import type { TodoDto } from '../api/dto/todo-dto';",
+      code: "import { createHttpTodoQueryApi } from '../api/http/http-todo-query-api';",
       filename: '/repo/app/features/todos/components/TodoList.tsx',
       errors: [{ messageId: 'violation' }],
     },

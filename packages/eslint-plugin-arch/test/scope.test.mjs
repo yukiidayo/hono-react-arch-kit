@@ -42,7 +42,7 @@ const SCOPE = {
   'api-controller-only-valid': { in: [API_CONTROLLER], out: [API_ROUTE] },
   'api-no-string-error-match': { in: [API_SERVICE], out: [API_TEST] },
   'api-no-direct-db-in-presentation': { in: [API_CONTROLLER], out: [API_SERVICE] },
-  'web-no-pages-direct-http-dto': { in: [WEB_PAGE, WEB_COMPONENT], out: [WEB_HOOK] },
+  'web-no-pages-direct-http': { in: [WEB_PAGE, WEB_COMPONENT], out: [WEB_HOOK] },
   'web-no-hooks-direct-http': { in: [WEB_HOOK], out: [WEB_PAGE] },
   'web-no-model-react-import': { in: [WEB_MODEL], out: [WEB_PAGE] },
   'web-no-cross-feature-internal': { in: [WEB_PAGE, WEB_HOOK], out: [WEB_UI] },

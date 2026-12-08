@@ -4,7 +4,7 @@ import apiNoDtoInRepository from './rules/api-no-dto-in-repository.js';
 import apiControllerOnlyValid from './rules/api-controller-only-valid.js';
 import apiNoStringErrorMatch from './rules/api-no-string-error-match.js';
 import apiNoDirectDbInPresentation from './rules/api-no-direct-db-in-presentation.js';
-import webNoPagesDirectHttpDto from './rules/web-no-pages-direct-http-dto.js';
+import webNoPagesDirectHttp from './rules/web-no-pages-direct-http.js';
 import webNoHooksDirectHttp from './rules/web-no-hooks-direct-http.js';
 import webNoModelReactImport from './rules/web-no-model-react-import.js';
 import webNoCrossFeatureInternal from './rules/web-no-cross-feature-internal.js';
@@ -33,7 +33,7 @@ export const rules = {
   'api-controller-only-valid': apiControllerOnlyValid,
   'api-no-string-error-match': apiNoStringErrorMatch,
   'api-no-direct-db-in-presentation': apiNoDirectDbInPresentation,
-  'web-no-pages-direct-http-dto': webNoPagesDirectHttpDto,
+  'web-no-pages-direct-http': webNoPagesDirectHttp,
   'web-no-hooks-direct-http': webNoHooksDirectHttp,
   'web-no-model-react-import': webNoModelReactImport,
   'web-no-cross-feature-internal': webNoCrossFeatureInternal,
