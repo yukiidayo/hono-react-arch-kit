@@ -23,24 +23,10 @@ pages/components → hooks → api/contracts
 http/mock → contracts、dto/mappers → model
 ```
 
-## ルール
+## 境界はlintが正本
 
-- `pages/components`は`api/http,dto`直参照禁止
-- `hooks`は`contracts`のみ参照
-- `model`はReact/Router/snake_case禁止
-- Feature間は公開`index.ts`経由のみ
-- `PageLayout`は`routes/`のみ。`pages`は純粋section
-- 初期表示は`clientLoader`、更新のみhooks
-- route雛形に`ErrorBoundary`必須
-- 上限目安: `hooks>200行/pages>200行`で分割
-- mock生成は`routes/`か`test/`に集約。`pages/hooks`直生成禁止
-
-## 置かないリスト (lintで落とす)
-
-| 場所                                             | 代わりに                                                                              |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| `app/hooks/` 禁止 (`web-no-app-hooks`)           | `features/<f>/hooks`か`ui`/`lib`へ。`useManagementMutation`級のドメイン物は持ち込むな |
-| `app/types/` 禁止 (`web-no-app-types`)           | `model/`同居が原則。2 feature以上で使う物だけ理由付き昇格                             |
-| `app/utils/` 禁止 (`web-no-app-utils`)           | `lib/`か`config/`へ二分                                                               |
-| `app/lib/`は4件のみ (`web-no-lib-bloat`)         | `api-client,api-client-error,client-error,cn`のみ。残りは案件側で足す                 |
-| `app/config/`は`env`のみ (`web-no-config-bloat`) | `app/permissions/routes`は案件固有で持ち込むな                                        |
+- ルール本文は転記しない。`packages/eslint-plugin-arch/src/index.js`と`packages/eslint-plugin-arch/docs/rules/*.md`を見よ。
+- 判断が要る目安のみ残す:
+  - `PageLayout`は`routes/`のみ
+  - 初期表示は`clientLoader`、更新のみhooks
+  - 上限目安: `hooks>200行/pages>200行`で分割
