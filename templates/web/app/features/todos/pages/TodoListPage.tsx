@@ -1,15 +1,16 @@
-import { useMemo } from 'react';
-import { TodoList } from '../components/TodoList.js';
+import type { TodoQueryApi } from '../api/contracts/todo-query-api.js';
 import { useTodoList } from '../hooks/useTodoList.js';
-import { createMockTodoQueryApi } from '../mock/mock-todo-query-api.js';
+import { Button } from '~/components/ui';
+import { TodoList } from '../components/TodoList.js';
 
-export function TodoListPage() {
-  const api = useMemo(() => createMockTodoQueryApi([{ id: 1, title: '牛乳', done: false }]), []);
+// Pageはapiを受け取るだけ。mock/httpの生成はrouteに集約する
+export function TodoListPage({ api }: { api: TodoQueryApi }) {
   const { todos } = useTodoList(api);
   return (
     <section>
       <h1>Todos</h1>
       <TodoList todos={todos} />
+      <Button type="button">更新</Button>
     </section>
   );
 }

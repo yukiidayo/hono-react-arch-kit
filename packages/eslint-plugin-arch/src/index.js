@@ -10,6 +10,8 @@ import webNoModelReactImport from './rules/web-no-model-react-import.js';
 import webNoCrossFeatureDeepImport from './rules/web-no-cross-feature-deep-import.js';
 import webNoRoutesLogic from './rules/web-no-routes-logic.js';
 import webComponentsTsxOnly from './rules/web-components-tsx-only.js';
+import webNoDirectMockInPage from './rules/web-no-direct-mock-in-page.js';
+import webNoUiDependsFeature from './rules/web-no-ui-depends-feature.js';
 import commonNoDeepRelative from './rules/common-no-deep-relative.js';
 import commonRequireImportType from './rules/common-require-import-type.js';
 
@@ -26,6 +28,8 @@ export const rules = {
   'web-no-cross-feature-deep-import': webNoCrossFeatureDeepImport,
   'web-no-routes-logic': webNoRoutesLogic,
   'web-components-tsx-only': webComponentsTsxOnly,
+  'web-no-direct-mock-in-page': webNoDirectMockInPage,
+  'web-no-ui-depends-feature': webNoUiDependsFeature,
   'common-no-deep-relative': commonNoDeepRelative,
   'common-require-import-type': commonRequireImportType,
 };
@@ -46,6 +50,8 @@ export const configs = {
       'arch/web-no-cross-feature-deep-import': 'error',
       'arch/web-no-routes-logic': 'error',
       'arch/web-components-tsx-only': 'error',
+      'arch/web-no-direct-mock-in-page': 'error',
+      'arch/web-no-ui-depends-feature': 'error',
       'arch/common-no-deep-relative': 'error',
       'arch/common-require-import-type': 'error',
     },
