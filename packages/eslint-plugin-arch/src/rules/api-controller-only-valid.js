@@ -1,16 +1,20 @@
 import { isIn } from './_helper.js';
 
+const SOLUTION =
+  'OpenAPI route schema に寄せ、controller は c.req.valid() のみを使え。詳細: docs/rules/api-controller-only-valid.md';
+
+const FORBIDDEN_REQ_METHODS = new Set(['query', 'param', 'json', 'text', 'formData', 'parseBody']);
+
 /** api-controller-only-valid: controllerはc.req.valid()のみ。独自safeParse禁止 */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'controllerはc.req.valid()のみ受け取る',
-      solution:
-        'openapi route schemaに寄せ、controller内でのsafeParse/query直読みを消せ。TeamController独自schemaはNG例。詳細: docs/rules/api-controller-only-valid.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'controllerで独自バリデーション "{{found}}" 禁止。c.req.valid()を使え。',
+      violation: `controllerで独自バリデーション "{{found}}" 禁止。${SOLUTION}`,
     },
     schema: [],
   },
@@ -24,12 +28,23 @@ export default {
         }
       },
       MemberExpression(node) {
-        const text = context.sourceCode.getText(node);
-        if (text === 'c.req.query' || text === 'c.req.param' || text === 'z.object') {
-          // c.req.valid('query')は許可、それ以外は警告対象の目安
-          if (text !== 'c.req.valid' && (text === 'c.req.query' || text === 'c.req.param')) {
-            context.report({ node, messageId: 'violation', data: { found: text } });
-          }
+        if (node.property?.type !== 'Identifier') return;
+        const prop = node.property.name;
+        if (
+          node.object?.type === 'MemberExpression' &&
+          node.object.property?.type === 'Identifier' &&
+          node.object.property.name === 'req' &&
+          FORBIDDEN_REQ_METHODS.has(prop)
+        ) {
+          context.report({
+            node,
+            messageId: 'violation',
+            data: { found: context.sourceCode.getText(node) },
+          });
+          return;
+        }
+        if (node.object?.type === 'Identifier' && node.object.name === 'z' && prop === 'object') {
+          context.report({ node, messageId: 'violation', data: { found: 'z.object' } });
         }
       },
     };

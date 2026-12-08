@@ -1,21 +1,15 @@
 # web-no-hooks-direct-http
 
-## なぜ落とすか
+`hooks/` は具体的な `api/http` 実装に直接依存しない。
 
-境界を機械的に守るため。
+```ts
+// NG
+import { createHttpTodoQueryApi } from '../api/http/http-todo-query-api';
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+import type { TodoQueryApi } from '../api/contracts/todo-query-api';
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+`api/contracts` の型を引数で受け取り、実装（http / mock）の差し替えを保てるようにする。

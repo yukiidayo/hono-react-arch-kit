@@ -1,21 +1,15 @@
 # common-no-deep-relative
 
-## なぜ落とすか
+`app/` 配下の深い相対 import（`../../`）を禁止し、`~/` alias に統一する（Web のみ）。
 
-境界を機械的に守るため。
+```ts
+// NG
+import type { Todo } from '../../model/todo';
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+import type { Todo } from '~/features/todos/model/todo';
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+同一ディレクトリ外の参照は `~/` からの絶対パス import に書き換える。

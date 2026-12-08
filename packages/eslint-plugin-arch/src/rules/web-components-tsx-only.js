@@ -1,14 +1,18 @@
-/** web-components-tsx-only: components配下の.tsにJSX返却を置かない */
+import { basename } from 'node:path';
+
+const SOLUTION =
+  'components/ 配下は .tsx のみ（index.ts を除く）。補助関数や型は model/ か lib/ へ移せ。詳細: docs/rules/web-components-tsx-only.md';
+
+/** web-components-tsx-only: components配下は.tsxのみ (index.ts/test除く) */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'components配下は.tsxのみ。ロジック混入禁止',
-      solution:
-        '表示文言・整形はmodelかlibへ移し、components/*.tsは型・定数に留めよ。同名notification-display.ts二重化はNG例。詳細: docs/rules/web-components-tsx-only.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'components配下の.tsでJSX返却を検出。tsxかmodel/libへ分離せよ。',
+      violation: `components配下に .ts ファイル "{{file}}" を置くな。${SOLUTION}`,
     },
     schema: [],
   },
@@ -16,12 +20,11 @@ export default {
     const filename = context.filename.replace(/\\/g, '/');
     if (!filename.includes('/components/')) return {};
     if (!filename.endsWith('.ts') || filename.endsWith('.tsx')) return {};
+    const base = basename(filename);
+    if (base === 'index.ts' || base.endsWith('.test.ts') || base.endsWith('.d.ts')) return {};
     return {
       Program(node) {
-        const text = context.sourceCode.getText();
-        if (text.includes('return <') || text.includes('=> <')) {
-          context.report({ node, messageId: 'violation' });
-        }
+        context.report({ node, messageId: 'violation', data: { file: base } });
       },
     };
   },

@@ -1,21 +1,15 @@
 # web-no-model-react-import
 
-## なぜ落とすか
+`model/` は React / React Router に依存しない純粋な層に保つ。
 
-境界を機械的に守るため。
+```ts
+// NG
+import { useState } from 'react';
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+export function isValidTitle(title: string): boolean { ... }
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+UI 表示や状態管理は `components/` / `pages/` / `hooks/` へ、DTO 変換は `api/mappers/` へ移す。

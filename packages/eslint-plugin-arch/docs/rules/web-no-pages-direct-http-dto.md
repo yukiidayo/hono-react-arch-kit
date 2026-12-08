@@ -1,21 +1,15 @@
 # web-no-pages-direct-http-dto
 
-## なぜ落とすか
+`pages/` と `components/` は `api/http` や `api/dto` を直接参照しない。
 
-境界を機械的に守るため。
+```ts
+// NG
+import type { TodoDto } from '../api/dto/todo-dto';
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+import type { TodoQueryApi } from '../api/contracts/todo-query-api';
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+`api/contracts` と `model` 経由で型・API を受け取り、http 実装の生成・注入は `routes/` に集約する。

@@ -1,5 +1,11 @@
+export type TodoItemDTO = {
+  id: number;
+  title: string;
+  done: boolean;
+};
+
 export type TodoListResponseDTO = {
-  todos: { id: number; title: string; done: boolean }[];
+  todos: TodoItemDTO[];
 };
 
 export type TodoCreateRequestDTO = {

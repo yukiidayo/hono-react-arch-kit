@@ -11,8 +11,7 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run format:check && npm run lint && npm run typecheck",
     "test": "vitest run",
-    "build": "tsc --noEmit",
-    "actions:check": "echo ok"
+    "build": "tsc --noEmit"
   },
   "dependencies": {
     "hono": "^4.7.0",

@@ -1,5 +1,8 @@
 import { isIn, reportOnImport } from './_helper.js';
 
+const SOLUTION =
+  'domain/interfaces に契約を切り、DI container から infra 実装を注入せよ。詳細: docs/rules/api-no-application-depends-infra-impl.md';
+
 /**
  * api-no-application-depends-infra-impl
  * applicationはinfra具体実装に依存しない。契約経由のみ。
@@ -9,12 +12,10 @@ export default {
     type: 'problem',
     docs: {
       description: 'applicationはinfrastructure具体実装に依存禁止',
-      solution:
-        'domain/interfacesに契約を切り、containerでinfra実装を注入せよ。MasterImportServiceのparseImportFile直importはNG例。詳細: docs/rules/api-no-application-depends-infra-impl.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation:
-        'application層から "{{source}}" (infra実装) をimport禁止。domain/interfaces経由にせよ。',
+      violation: `application層から "{{source}}" (infra実装) をimport禁止。${SOLUTION}`,
     },
     schema: [],
   },

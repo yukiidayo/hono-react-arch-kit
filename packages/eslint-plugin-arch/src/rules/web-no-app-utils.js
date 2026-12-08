@@ -1,14 +1,16 @@
+const SOLUTION =
+  '技術共有は lib/、環境値は config/ へ寄せ、utils/ は増やすな。詳細: docs/rules/web-no-app-utils.md';
+
 /** web-no-app-utils: app/utils禁止。lib/configに二分せよ */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'app/utils禁止',
-      solution:
-        'utils vs lib vs configの切り分け不明を避ける。技術共有はlib/、環境値はconfig/へ。canAccess1行のためにdirを増やすな。詳細: docs/rules/web-no-app-utils.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'app/utils禁止。lib/かconfig/へ寄せよ。',
+      violation: `app/utils禁止。${SOLUTION}`,
     },
     schema: [],
   },

@@ -1,21 +1,15 @@
 # api-no-application-depends-infra-impl
 
-## なぜ落とすか
+application 層は infrastructure の具体実装に直接依存しない。
 
-境界を機械的に守るため。
+```ts
+// NG
+import { createInMemoryTodoRepository } from '../../infrastructure/repositories/InMemoryTodoRepository';
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+import type { ITodoRepository } from '../../domain/interfaces/ITodoRepository';
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+`domain/interfaces/` に契約を定義し、`di/container.ts` から infrastructure 実装を注入する。

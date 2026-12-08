@@ -1,21 +1,15 @@
 # web-no-cross-feature-deep-import
 
-## なぜ落とすか
+他 feature の内部（`model/`, `api/`, `hooks/` 等）を直接参照しない。
 
-境界を機械的に守るため。
+```ts
+// NG
+import type { Todo } from '~/features/todos/model/todo';
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+import type { Todo } from '~/features/todos';
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+対象 feature の公開 `index.ts` から再エクスポートして参照する。domain を持たない UI 部品は `app/components/ui/` へ移す。

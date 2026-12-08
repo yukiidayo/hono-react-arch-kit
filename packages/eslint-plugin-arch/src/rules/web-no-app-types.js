@@ -1,14 +1,16 @@
+const SOLUTION =
+  '型は feature の model/ に同居させ、複数 feature で共有する場合は公開 index.ts 経由にせよ。詳細: docs/rules/web-no-app-types.md';
+
 /** web-no-app-types: app/typesダンプ禁止。model同居が原則 */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'app/typesダンプ禁止',
-      solution:
-        '型はfeatureのmodel/に同居させよ。2feature以上で使う物だけ理由付きでapp/typesへ昇格。place-image-change/sidebar級の案件固有をtemplateに持ち込むな。詳細: docs/rules/web-no-app-types.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'app/types禁止。feature model同居が原則。',
+      violation: `app/types禁止。${SOLUTION}`,
     },
     schema: [],
   },

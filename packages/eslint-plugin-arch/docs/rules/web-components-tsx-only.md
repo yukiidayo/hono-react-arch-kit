@@ -1,21 +1,12 @@
 # web-components-tsx-only
 
-## なぜ落とすか
+`components/` 配下は `.tsx` のみ（`index.ts` を除く）。`.ts` のロジックファイルを混入させない。
 
-境界を機械的に守るため。
-
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+```text
+// NG: components/display-helper.ts
+// OK: components/TodoList.tsx, model/todo.ts
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+表示用コンポーネントは `.tsx` にし、純粋関数・整形ロジック・型は `model/` か `lib/` へ移す。

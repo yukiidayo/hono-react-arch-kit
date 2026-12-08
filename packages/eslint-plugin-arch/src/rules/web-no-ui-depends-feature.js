@@ -1,14 +1,16 @@
+const SOLUTION =
+  'uiはdomainなしprimitivesのみにし、domainや表示データは props で受け取れ。詳細: docs/rules/web-no-ui-depends-feature.md';
+
 /** web-no-ui-depends-feature: 共有uiの逆流禁止。uiはfeaturesを知らない */
 export default {
   meta: {
     type: 'problem',
     docs: {
       description: 'app/components/uiからfeatures参照禁止',
-      solution:
-        'uiはdomainなしprimitivesのみにせよ。feature固有はfeatures側に置き、共通化は理由付きでuiへ昇格。詳細: docs/rules/web-no-ui-depends-feature.md',
+      solution: SOLUTION,
     },
     messages: {
-      violation: 'uiからfeatures参照禁止。逆流をやめよ。',
+      violation: `uiからfeatures参照禁止。${SOLUTION}`,
     },
     schema: [],
   },

@@ -1,21 +1,15 @@
 # api-no-domain-depends-infra
 
-## なぜ落とすか
+domain 層を application / infrastructure / presentation / FW から独立に保つ。
 
-境界を機械的に守るため。
+```ts
+// NG
+import type { Context } from 'hono';
 
-## 悪い例
-
-`	s
-// NG: ルール違反例はmeta.docs.solution参照
-`
-
-## 良い例
-
-`	s
-// OK: docs/ARCHITECTURE-*.mdの配置に従う
-`
+// OK
+export type ITodoRepository = { list(): Promise<Todo[]> };
+```
 
 ## 直し方
 
-src/index.jsのmeta.docs.solution手順で直す。
+他層・FW への import を外し、外部依存が必要な場合は `domain/interfaces/` に契約を置いて DI で注入する。
