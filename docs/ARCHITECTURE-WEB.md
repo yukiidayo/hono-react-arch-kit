@@ -16,7 +16,7 @@ app/features/<feature>/
 └─ test/
 ```
 
-feature 直下にはファイルを置かない（barrel も持たない）。共有したくなったものは `app/features/shared/` へ上げる。共有 component は `app/components/ui/` の primitive のみ。
+`index.ts` の再輸出（barrel）は置かない（feature 直下・`app/components/` 配下とも）。参照する側はファイルを名指しする。共有したくなったものは `app/features/shared/` へ上げ、共有 component は `app/components/ui/` の primitive のみ。
 
 ## 依存方向
 

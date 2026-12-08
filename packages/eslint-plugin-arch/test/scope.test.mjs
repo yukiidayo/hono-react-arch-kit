@@ -61,6 +61,10 @@ const SCOPE = {
     in: ['/repo/app/components/Button.tsx'],
     out: [WEB_UI, '/repo/app/components/index.ts'],
   },
+  'web-no-barrel-file': {
+    in: ['/repo/app/components/ui/index.ts', '/repo/app/features/todos/model/index.ts'],
+    out: ['/repo/app/routes/main/index.tsx', WEB_COMPONENT, WEB_UI],
+  },
   'web-no-feature-root-code': {
     in: ['/repo/app/features/todos/index.ts'],
     out: [WEB_HOOK, WEB_PAGE, WEB_MODEL],

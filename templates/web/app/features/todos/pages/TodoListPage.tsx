@@ -1,6 +1,6 @@
 import type { TodoQueryApi } from '../api/contracts/todo-query-api.js';
 import { useTodoList } from '../hooks/useTodoList.js';
-import { Button } from '~/components/ui';
+import { Button } from '~/components/ui/Button';
 import { TodoList } from '../components/TodoList.js';
 
 // Pageはapiを受け取るだけ。mock/httpの生成はrouteに集約する

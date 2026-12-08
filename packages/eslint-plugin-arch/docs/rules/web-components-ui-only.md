@@ -1,10 +1,10 @@
 # web-components-ui-only
 
-`app/components/` に置けるのは `ui/` 配下と `index.ts` だけ。
+`app/components/` に置けるのは `ui/` 配下だけ。barrel の `index.ts` は `web-no-barrel-file` が禁止する。
 
 ```text
 // NG: app/components/Button.tsx, app/components/layouts/MainLayout.tsx
-// OK: app/components/ui/Button.tsx, app/components/index.ts
+// OK: app/components/ui/Button.tsx
 ```
 
 ## 直し方

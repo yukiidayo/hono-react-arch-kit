@@ -14,7 +14,7 @@ Hono + React Router の層と依存方向を検査する ESLint プラグイン�
 
 ## 公開面
 
-feature は barrel を持たない（`index.ts` を置かない）。他 feature を参照してよいのは `pages/` `components/` `model/` だけで、共有したくなったものは `features/shared/` へ上げる。詳細は各ルールの doc を参照。
+`index.ts` の barrel は置かない（`app/features/**` と `app/components/**`。`app/routes/**/index.tsx` はルーターの index route なので対象外）。他 feature を参照してよいのは `pages/` `components/` `model/` だけで、共有したくなったものは `features/shared/` へ上げる。詳細は各ルールの doc を参照。
 
 ## サイズ上限
 

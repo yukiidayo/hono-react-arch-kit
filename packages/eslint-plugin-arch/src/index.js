@@ -15,6 +15,7 @@ import webNoDtoOutsideMappers from './rules/web-no-dto-outside-mappers.js';
 import webNoRoutesLogic from './rules/web-no-routes-logic.js';
 import webComponentsTsxOnly from './rules/web-components-tsx-only.js';
 import webComponentsUiOnly from './rules/web-components-ui-only.js';
+import webNoBarrelFile from './rules/web-no-barrel-file.js';
 import webNoDirectMockInPage from './rules/web-no-direct-mock-in-page.js';
 import webNoUiDependsFeature from './rules/web-no-ui-depends-feature.js';
 import webNoAppHooks from './rules/web-no-app-hooks.js';
@@ -44,6 +45,7 @@ export const rules = {
   'web-no-routes-logic': webNoRoutesLogic,
   'web-components-tsx-only': webComponentsTsxOnly,
   'web-components-ui-only': webComponentsUiOnly,
+  'web-no-barrel-file': webNoBarrelFile,
   'web-no-direct-mock-in-page': webNoDirectMockInPage,
   'web-no-ui-depends-feature': webNoUiDependsFeature,
   'web-no-app-hooks': webNoAppHooks,

@@ -593,6 +593,40 @@ tester.run('common-require-import-type', rules['common-require-import-type'], {
   ],
 });
 
+tester.run('web-no-barrel-file', rules['web-no-barrel-file'], {
+  valid: [
+    {
+      code: 'export function Button() { return null; }',
+      filename: '/repo/app/components/ui/Button.tsx',
+    },
+    {
+      code: 'export default function Index() { return null; }',
+      filename: '/repo/app/routes/main/index.tsx',
+    },
+    {
+      code: 'export function useTodoList() {}',
+      filename: '/repo/app/features/todos/hooks/useTodoList.ts',
+    },
+  ],
+  invalid: [
+    {
+      code: "export { Button } from './Button';",
+      filename: '/repo/app/components/index.ts',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: "export { Button } from './Button';",
+      filename: '/repo/app/components/ui/index.ts',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: "export * from './todo';",
+      filename: '/repo/app/features/todos/model/index.ts',
+      errors: [{ messageId: 'violation' }],
+    },
+  ],
+});
+
 tester.run('web-no-feature-root-code', rules['web-no-feature-root-code'], {
   valid: [
     {
