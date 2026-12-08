@@ -12,6 +12,11 @@ import webNoRoutesLogic from './rules/web-no-routes-logic.js';
 import webComponentsTsxOnly from './rules/web-components-tsx-only.js';
 import webNoDirectMockInPage from './rules/web-no-direct-mock-in-page.js';
 import webNoUiDependsFeature from './rules/web-no-ui-depends-feature.js';
+import webNoAppHooks from './rules/web-no-app-hooks.js';
+import webNoAppTypes from './rules/web-no-app-types.js';
+import webNoAppUtils from './rules/web-no-app-utils.js';
+import webNoLibBloat from './rules/web-no-lib-bloat.js';
+import webNoConfigBloat from './rules/web-no-config-bloat.js';
 import commonNoDeepRelative from './rules/common-no-deep-relative.js';
 import commonRequireImportType from './rules/common-require-import-type.js';
 
@@ -30,6 +35,11 @@ export const rules = {
   'web-components-tsx-only': webComponentsTsxOnly,
   'web-no-direct-mock-in-page': webNoDirectMockInPage,
   'web-no-ui-depends-feature': webNoUiDependsFeature,
+  'web-no-app-hooks': webNoAppHooks,
+  'web-no-app-types': webNoAppTypes,
+  'web-no-app-utils': webNoAppUtils,
+  'web-no-lib-bloat': webNoLibBloat,
+  'web-no-config-bloat': webNoConfigBloat,
   'common-no-deep-relative': commonNoDeepRelative,
   'common-require-import-type': commonRequireImportType,
 };
@@ -52,6 +62,11 @@ export const configs = {
       'arch/web-components-tsx-only': 'error',
       'arch/web-no-direct-mock-in-page': 'error',
       'arch/web-no-ui-depends-feature': 'error',
+      'arch/web-no-app-hooks': 'error',
+      'arch/web-no-app-types': 'error',
+      'arch/web-no-app-utils': 'error',
+      'arch/web-no-lib-bloat': 'error',
+      'arch/web-no-config-bloat': 'error',
       'arch/common-no-deep-relative': 'error',
       'arch/common-require-import-type': 'error',
     },
