@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { TodoListPage } from '~/features/todos';
+import { TodoListPage } from '~/features/todos/pages/TodoListPage';
 import { createMockTodoQueryApi } from '~/features/todos/mock/mock-todo-query-api';
 
 // 初期表示はclientLoaderに寄せるのが原則。最小例では注入点をrouteに集約

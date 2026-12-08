@@ -211,21 +211,142 @@ tester.run('web-no-model-react-import', rules['web-no-model-react-import'], {
   ],
 });
 
-tester.run('web-no-cross-feature-deep-import', rules['web-no-cross-feature-deep-import'], {
+tester.run('web-no-cross-feature-internal', rules['web-no-cross-feature-internal'], {
   valid: [
     {
-      code: "import type { Todo } from '~/features/todos';",
+      code: "import type { Todo } from '~/features/todos/model/todo';",
       filename: '/repo/app/features/other/pages/OtherPage.tsx',
+    },
+    {
+      code: "import { TodoListPage } from '~/features/todos/pages/TodoListPage';",
+      filename: '/repo/app/features/other/routes-like/index.tsx',
     },
     {
       code: "import type { Todo } from '~/features/todos/model/todo';",
       filename: '/repo/app/features/todos/hooks/useTodoList.ts',
     },
+    {
+      code: "import { formatJst } from '~/features/shared/lib/date';",
+      filename: '/repo/app/features/todos/pages/TodoListPage.tsx',
+    },
   ],
   invalid: [
     {
-      code: "import type { Todo } from '~/features/todos/model/todo';",
+      code: "import { useCart } from '~/features/cart/hooks/useCart';",
+      filename: '/repo/app/features/todos/pages/TodoListPage.tsx',
+      errors: [{ messageId: 'internal' }],
+    },
+    {
+      code: "import { createMockTodoQueryApi } from '~/features/todos/mock/mock-todo-query-api';",
       filename: '/repo/app/features/other/pages/OtherPage.tsx',
+      errors: [{ messageId: 'internal' }],
+    },
+    {
+      code: "import type { Todo } from '~/features/todos';",
+      filename: '/repo/app/features/other/pages/OtherPage.tsx',
+      errors: [{ messageId: 'barrel' }],
+    },
+  ],
+});
+
+tester.run('web-hooks-file-naming', rules['web-hooks-file-naming'], {
+  valid: [
+    {
+      code: 'export function useTodoList() { return []; }',
+      filename: '/repo/app/features/todos/hooks/useTodoList.ts',
+    },
+    {
+      code: 'export const useTodoList = () => [];',
+      filename: '/repo/app/features/todos/hooks/useTodoList.ts',
+    },
+    {
+      code: 'export function helper() {}',
+      filename: '/repo/app/features/todos/model/helper.ts',
+    },
+  ],
+  invalid: [
+    {
+      code: 'export function helper() {}',
+      filename: '/repo/app/features/todos/hooks/helper.ts',
+      errors: [{ messageId: 'filename' }, { messageId: 'empty' }],
+    },
+    {
+      code: 'export type A = 1;',
+      filename: '/repo/app/features/todos/hooks/useA.ts',
+      errors: [{ messageId: 'empty' }],
+    },
+    {
+      code: 'export function useA() {}\nexport function useB() {}',
+      filename: '/repo/app/features/todos/hooks/useA.ts',
+      errors: [{ messageId: 'multiple' }],
+    },
+  ],
+});
+
+tester.run('web-mappers-pure', rules['web-mappers-pure'], {
+  valid: [
+    {
+      code: "import type { TodoDto } from '../dto/todo-dto';\nexport const toTodo = (dto: TodoDto) => dto;",
+      filename: '/repo/app/features/todos/api/mappers/todo-mappers.ts',
+    },
+    {
+      code: "import { useState } from 'react';",
+      filename: '/repo/app/features/todos/hooks/useTodoList.ts',
+    },
+  ],
+  invalid: [
+    {
+      code: "import { useState } from 'react';",
+      filename: '/repo/app/features/todos/api/mappers/todo-mappers.ts',
+      errors: [{ messageId: 'impureImport' }],
+    },
+    {
+      code: "import { apiGet } from '~/lib/api-client';",
+      filename: '/repo/app/features/todos/api/mappers/todo-mappers.ts',
+      errors: [{ messageId: 'impureImport' }],
+    },
+    {
+      code: 'export const load = () => fetch("/todos");',
+      filename: '/repo/app/features/todos/api/mappers/todo-mappers.ts',
+      errors: [{ messageId: 'sideEffect' }],
+    },
+  ],
+});
+
+tester.run('web-no-dto-outside-mappers', rules['web-no-dto-outside-mappers'], {
+  valid: [
+    {
+      code: "import type { TodoDto } from '../dto/todo-dto';",
+      filename: '/repo/app/features/todos/api/mappers/todo-mappers.ts',
+    },
+    {
+      code: "import type { TodoDto } from '../dto/todo-dto';",
+      filename: '/repo/app/features/todos/api/http/http-todo-query-api.ts',
+    },
+    {
+      code: "import type { Todo } from '~/features/todos/model/todo';",
+      filename: '/repo/app/features/todos/pages/TodoListPage.tsx',
+    },
+  ],
+  invalid: [
+    {
+      code: "import type { TodoDto } from '~/features/todos/api/dto/todo-dto';",
+      filename: '/repo/app/features/todos/pages/TodoListPage.tsx',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: "import type { TodoDto } from '../../dto/todo-dto';",
+      filename: '/repo/app/features/todos/hooks/useTodoList.ts',
+      errors: [{ messageId: 'violation' }],
+    },
+  ],
+});
+
+tester.run('common-no-as-any', rules['common-no-as-any'], {
+  valid: [{ code: "const x = ['a'] as const;" }, { code: 'const y = value as string;' }],
+  invalid: [
+    {
+      code: 'const z = value as any;',
       errors: [{ messageId: 'violation' }],
     },
   ],
@@ -470,10 +591,6 @@ tester.run('common-require-import-type', rules['common-require-import-type'], {
 tester.run('web-no-feature-root-code', rules['web-no-feature-root-code'], {
   valid: [
     {
-      code: 'export * from "./hooks/useTodoList";',
-      filename: '/repo/app/features/todos/index.ts',
-    },
-    {
       code: 'export function useTodoList() {}',
       filename: '/repo/app/features/todos/hooks/useTodoList.ts',
     },
@@ -491,6 +608,11 @@ tester.run('web-no-feature-root-code', rules['web-no-feature-root-code'], {
     {
       code: 'export const format = () => {};',
       filename: '/repo/app/features/shared/format.ts',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: 'export { TodoListPage } from "./pages/TodoListPage";',
+      filename: '/repo/app/features/todos/index.ts',
       errors: [{ messageId: 'violation' }],
     },
   ],
@@ -526,8 +648,10 @@ tester.run('web-components-ui-only', rules['web-components-ui-only'], {
 });
 
 test('all rules are registered in configs.recommended', () => {
-  const ruleNames = Object.keys(rules).sort();
-  const configured = Object.keys(plugin.configs.recommended.rules).sort();
+  const configured = Object.keys(plugin.configs.recommended.rules).filter(key =>
+    key.startsWith('arch/'),
+  );
+  const ruleNames = Object.keys(rules);
   if (configured.length !== ruleNames.length) {
     throw new Error(`Expected ${ruleNames.length} rules, got ${configured.length}`);
   }
@@ -535,5 +659,12 @@ test('all rules are registered in configs.recommended', () => {
     if (plugin.configs.recommended.rules[`arch/${name}`] !== 'error') {
       throw new Error(`Missing recommended rule config for arch/${name}`);
     }
+  }
+});
+
+test('recommended はサイズ上限も配る', () => {
+  const rules = plugin.configs.recommended.rules;
+  if (!rules['max-lines'] || !rules['max-lines-per-function'] || !rules.complexity) {
+    throw new Error('max-lines / max-lines-per-function / complexity が recommended に無い');
   }
 });

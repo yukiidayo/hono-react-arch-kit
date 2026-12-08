@@ -45,7 +45,16 @@ const SCOPE = {
   'web-no-pages-direct-http-dto': { in: [WEB_PAGE, WEB_COMPONENT], out: [WEB_HOOK] },
   'web-no-hooks-direct-http': { in: [WEB_HOOK], out: [WEB_PAGE] },
   'web-no-model-react-import': { in: [WEB_MODEL], out: [WEB_PAGE] },
-  'web-no-cross-feature-deep-import': { in: [WEB_HOOK, WEB_COMPONENT], out: [WEB_UI] },
+  'web-no-cross-feature-internal': { in: [WEB_PAGE, WEB_HOOK], out: [WEB_UI] },
+  'web-hooks-file-naming': { in: [WEB_HOOK], out: [WEB_PAGE] },
+  'web-mappers-pure': {
+    in: ['/repo/app/features/todos/api/mappers/todo-mappers.ts'],
+    out: [WEB_HOOK],
+  },
+  'web-no-dto-outside-mappers': {
+    in: [WEB_PAGE, WEB_HOOK],
+    out: ['/repo/app/features/todos/api/mappers/todo-mappers.ts'],
+  },
   'web-no-routes-logic': { in: [WEB_ROUTE], out: [WEB_PAGE] },
   'web-components-tsx-only': { in: [WEB_COMPONENT_TS], out: [WEB_COMPONENT] },
   'web-components-ui-only': {
@@ -53,8 +62,8 @@ const SCOPE = {
     out: [WEB_UI, '/repo/app/components/index.ts'],
   },
   'web-no-feature-root-code': {
-    in: ['/repo/app/features/todos/useTodoList.ts'],
-    out: [WEB_HOOK, '/repo/app/features/todos/index.ts', WEB_PAGE],
+    in: ['/repo/app/features/todos/index.ts'],
+    out: [WEB_HOOK, WEB_PAGE, WEB_MODEL],
   },
   'web-no-direct-mock-in-page': { in: [WEB_PAGE, WEB_HOOK], out: [WEB_CONTRACT] },
   'web-no-ui-depends-feature': { in: [WEB_UI], out: [WEB_COMPONENT] },
@@ -68,6 +77,7 @@ const SCOPE = {
     out: ['/repo/src/application/services/TodoService.ts'],
   },
   'common-require-import-type': { in: [API_SERVICE, WEB_PAGE] },
+  'common-no-as-any': { in: [API_SERVICE, WEB_PAGE] },
 };
 
 describe('スコープ判定', () => {
