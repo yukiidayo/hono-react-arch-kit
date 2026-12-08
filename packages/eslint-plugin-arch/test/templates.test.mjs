@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';
@@ -20,10 +20,11 @@ function walk(dir, out = []) {
   return out;
 }
 
-const files = [
-  ...walk(join(repoRoot, 'templates', 'api')),
-  ...walk(join(repoRoot, 'templates', 'web')),
-];
+// templates/ を持たないリポジトリ (プラグインをアプリへ複製した場合) ではこのスイートを飛ばす
+const hasTemplates = existsSync(join(repoRoot, 'templates'));
+const files = hasTemplates
+  ? [...walk(join(repoRoot, 'templates', 'api')), ...walk(join(repoRoot, 'templates', 'web'))]
+  : [];
 
 const eslint = new ESLint({
   cwd: repoRoot,
@@ -41,10 +42,12 @@ const eslint = new ESLint({
   ],
 });
 
-const results = await eslint.lintFiles(files);
+const results = hasTemplates ? await eslint.lintFiles(files) : [];
 const byFile = new Map(results.map(result => [result.filePath, result]));
 
-describe('templates は自分のルールを満たす', () => {
+const templateSuite = hasTemplates ? describe : describe.skip;
+
+templateSuite('templates は自分のルールを満たす', () => {
   it('対象ファイルを検出できている', () => {
     assert.ok(files.length > 20, `templates の対象ファイルが少なすぎる: ${files.length}`);
     assert.equal(results.length, files.length, 'lint されなかったファイルがある');
