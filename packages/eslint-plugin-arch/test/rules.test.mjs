@@ -371,11 +371,26 @@ tester.run('web-no-lib-bloat', rules['web-no-lib-bloat'], {
       code: 'export const apiGet = () => {};',
       filename: '/repo/app/lib/api-client.ts',
     },
+    {
+      // テストは許可名に同居してよい (api-client.test を api-client と誤認しない)
+      code: 'export const x = 1;',
+      filename: '/repo/app/lib/api-client.test.ts',
+    },
+    {
+      code: 'export const ulid = () => {};',
+      filename: '/repo/app/lib/ulid.ts',
+      options: [{ allow: ['api-client', 'ulid'] }],
+    },
   ],
   invalid: [
     {
       code: 'export const extra = 1;',
       filename: '/repo/app/lib/extra-helper.ts',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: 'export const extra = 1;',
+      filename: '/repo/app/lib/ulid.ts',
       errors: [{ messageId: 'violation' }],
     },
     {
@@ -452,10 +467,69 @@ tester.run('common-require-import-type', rules['common-require-import-type'], {
   ],
 });
 
-test('all 21 rules are registered in configs.recommended', () => {
-  const ruleNames = Object.keys(rules);
-  if (ruleNames.length !== 21) {
-    throw new Error(`Expected 21 rules, got ${ruleNames.length}`);
+tester.run('web-no-feature-root-code', rules['web-no-feature-root-code'], {
+  valid: [
+    {
+      code: 'export * from "./hooks/useTodoList";',
+      filename: '/repo/app/features/todos/index.ts',
+    },
+    {
+      code: 'export function useTodoList() {}',
+      filename: '/repo/app/features/todos/hooks/useTodoList.ts',
+    },
+    {
+      code: 'export const todo = 1;',
+      filename: '/repo/app/features/todos/model/todo.ts',
+    },
+  ],
+  invalid: [
+    {
+      code: 'export function useTodoList() {}',
+      filename: '/repo/app/features/todos/useTodoList.ts',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: 'export const format = () => {};',
+      filename: '/repo/app/features/shared/format.ts',
+      errors: [{ messageId: 'violation' }],
+    },
+  ],
+});
+
+tester.run('web-components-ui-only', rules['web-components-ui-only'], {
+  valid: [
+    {
+      code: 'export function Button() { return null; }',
+      filename: '/repo/app/components/ui/Button.tsx',
+    },
+    {
+      code: 'export * from "./ui/Button";',
+      filename: '/repo/app/components/index.ts',
+    },
+    {
+      code: 'export function TodoList() { return null; }',
+      filename: '/repo/app/features/todos/components/TodoList.tsx',
+    },
+  ],
+  invalid: [
+    {
+      code: 'export function Button() { return null; }',
+      filename: '/repo/app/components/Button.tsx',
+      errors: [{ messageId: 'violation' }],
+    },
+    {
+      code: 'export function MainLayout() { return null; }',
+      filename: '/repo/app/components/layouts/MainLayout.tsx',
+      errors: [{ messageId: 'violation' }],
+    },
+  ],
+});
+
+test('all rules are registered in configs.recommended', () => {
+  const ruleNames = Object.keys(rules).sort();
+  const configured = Object.keys(plugin.configs.recommended.rules).sort();
+  if (configured.length !== ruleNames.length) {
+    throw new Error(`Expected ${ruleNames.length} rules, got ${configured.length}`);
   }
   for (const name of ruleNames) {
     if (plugin.configs.recommended.rules[`arch/${name}`] !== 'error') {

@@ -48,6 +48,14 @@ const SCOPE = {
   'web-no-cross-feature-deep-import': { in: [WEB_HOOK, WEB_COMPONENT], out: [WEB_UI] },
   'web-no-routes-logic': { in: [WEB_ROUTE], out: [WEB_PAGE] },
   'web-components-tsx-only': { in: [WEB_COMPONENT_TS], out: [WEB_COMPONENT] },
+  'web-components-ui-only': {
+    in: ['/repo/app/components/Button.tsx'],
+    out: [WEB_UI, '/repo/app/components/index.ts'],
+  },
+  'web-no-feature-root-code': {
+    in: ['/repo/app/features/todos/useTodoList.ts'],
+    out: [WEB_HOOK, '/repo/app/features/todos/index.ts', WEB_PAGE],
+  },
   'web-no-direct-mock-in-page': { in: [WEB_PAGE, WEB_HOOK], out: [WEB_CONTRACT] },
   'web-no-ui-depends-feature': { in: [WEB_UI], out: [WEB_COMPONENT] },
   'web-no-app-hooks': { in: [WEB_APP_HOOKS] },

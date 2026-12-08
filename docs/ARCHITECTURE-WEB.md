@@ -4,6 +4,7 @@ React Router v7 SPA。Feature内に4層を具体化する。
 
 ```text
 app/features/<feature>/
+├─ index.ts        # 公開境界 (feature直下に置けるのはこれだけ)
 ├─ api/contracts/  # 交換可能な境界
 ├─ api/http/       # 本番adapter (factoryでclient注入)
 ├─ api/dto/        # 外部形式 (snake_caseはここだけ)
@@ -15,6 +16,10 @@ app/features/<feature>/
 ├─ pages/          # 表示と入力のみ
 └─ test/
 ```
+
+feature 直下は `index.ts` のみ。層のどれに入るかを決めずにコードを置くと、`hooks/` を対象にするルールが効かなくなる。
+
+共有 component は `app/components/ui/` の primitive だけ。`app/components/` 直下や `ui/` 以外のサブディレクトリに共有 component を置かない（feature 固有なら feature の `components/` へ戻す）。
 
 ## 依存方向
 

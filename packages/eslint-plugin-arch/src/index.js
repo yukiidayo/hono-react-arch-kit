@@ -8,8 +8,10 @@ import webNoPagesDirectHttpDto from './rules/web-no-pages-direct-http-dto.js';
 import webNoHooksDirectHttp from './rules/web-no-hooks-direct-http.js';
 import webNoModelReactImport from './rules/web-no-model-react-import.js';
 import webNoCrossFeatureDeepImport from './rules/web-no-cross-feature-deep-import.js';
+import webNoFeatureRootCode from './rules/web-no-feature-root-code.js';
 import webNoRoutesLogic from './rules/web-no-routes-logic.js';
 import webComponentsTsxOnly from './rules/web-components-tsx-only.js';
+import webComponentsUiOnly from './rules/web-components-ui-only.js';
 import webNoDirectMockInPage from './rules/web-no-direct-mock-in-page.js';
 import webNoUiDependsFeature from './rules/web-no-ui-depends-feature.js';
 import webNoAppHooks from './rules/web-no-app-hooks.js';
@@ -31,8 +33,10 @@ export const rules = {
   'web-no-hooks-direct-http': webNoHooksDirectHttp,
   'web-no-model-react-import': webNoModelReactImport,
   'web-no-cross-feature-deep-import': webNoCrossFeatureDeepImport,
+  'web-no-feature-root-code': webNoFeatureRootCode,
   'web-no-routes-logic': webNoRoutesLogic,
   'web-components-tsx-only': webComponentsTsxOnly,
+  'web-components-ui-only': webComponentsUiOnly,
   'web-no-direct-mock-in-page': webNoDirectMockInPage,
   'web-no-ui-depends-feature': webNoUiDependsFeature,
   'web-no-app-hooks': webNoAppHooks,
