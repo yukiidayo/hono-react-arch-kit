@@ -1,4 +1,4 @@
-import { isIn, reportOnImport } from './_helper.js';
+import { relPath, isIn, reportOnImport } from './_helper.js';
 
 const SOLUTION =
   'Repositoryの入出力はdomain型にし、DTO⇔domain変換は application service で行え。詳細: docs/rules/api-no-dto-in-repository.md';
@@ -17,7 +17,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     const isRepo =
       isIn(filename, 'domain/interfaces/') || isIn(filename, 'infrastructure/repositories/');
     if (!isRepo) return {};

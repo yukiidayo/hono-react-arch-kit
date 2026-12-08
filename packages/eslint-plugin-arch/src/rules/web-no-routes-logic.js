@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   'fetch直書きは feature の api/http へ移し、route は clientLoader と Page 呼び出しに留めよ。詳細: docs/rules/web-no-routes-logic.md';
 
@@ -15,7 +16,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     if (!filename.includes('app/routes/')) return {};
     return {
       CallExpression(node) {

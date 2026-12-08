@@ -1,4 +1,4 @@
-import { isIn } from './_helper.js';
+import { relPath } from './_helper.js';
 
 const SOLUTION =
   'code付きErrorクラス (例: TodoNotFoundError) を使い、switch(error.code) / instanceof で分岐せよ。詳細: docs/rules/api-no-string-error-match.md';
@@ -25,8 +25,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    if (!isIn(filename, '/src/') || isIn(filename, '/test/') || isIn(filename, '/app/')) {
+    const filename = relPath(context);
+    if (!filename.startsWith('src/') || filename.includes('/test/')) {
       return {};
     }
     return {

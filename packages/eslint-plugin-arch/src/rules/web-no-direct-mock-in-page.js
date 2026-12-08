@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   'mockの生成は routes/ または test/ に集約し、page/hooksは props や引数で受け取れ。詳細: docs/rules/web-no-direct-mock-in-page.md';
 
@@ -15,7 +16,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     const isTarget =
       filename.includes('/pages/') ||
       filename.includes('/components/') ||

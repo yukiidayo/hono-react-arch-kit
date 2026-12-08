@@ -1,4 +1,4 @@
-import { isIn } from './_helper.js';
+import { relPath, isIn } from './_helper.js';
 
 const SOLUTION =
   'OpenAPI route schema に寄せ、controller は c.req.valid() のみを使え。詳細: docs/rules/api-controller-only-valid.md';
@@ -19,8 +19,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    if (!isIn(filename, 'presentation/controllers/')) return {};
+    const filename = relPath(context);
+    if (!isIn(filename, 'src/presentation/controllers/')) return {};
     return {
       Identifier(node) {
         if (node.name === 'safeParse') {

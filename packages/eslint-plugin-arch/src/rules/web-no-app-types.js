@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   '型は feature の model/ に同居させ、複数 feature で共有する場合は公開 index.ts 経由にせよ。詳細: docs/rules/web-no-app-types.md';
 
@@ -15,8 +16,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    if (filename.includes('app/types/')) {
+    const filename = relPath(context);
+    if (filename.startsWith('app/types/')) {
       return {
         Program(node) {
           context.report({ node, messageId: 'violation' });

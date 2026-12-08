@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   '技術共有は lib/、環境値は config/ へ寄せ、utils/ は増やすな。詳細: docs/rules/web-no-app-utils.md';
 
@@ -15,8 +16,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    if (filename.includes('app/utils/')) {
+    const filename = relPath(context);
+    if (filename.startsWith('app/utils/')) {
       return {
         Program(node) {
           context.report({ node, messageId: 'violation' });

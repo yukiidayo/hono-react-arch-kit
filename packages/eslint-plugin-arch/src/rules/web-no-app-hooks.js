@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   'feature固有は features/<f>/hooks へ、汎用primitivesは ui/lib へ置け。詳細: docs/rules/web-no-app-hooks.md';
 
@@ -15,8 +16,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    if (filename.includes('app/hooks/')) {
+    const filename = relPath(context);
+    if (filename.startsWith('app/hooks/')) {
       return {
         Program(node) {
           context.report({ node, messageId: 'violation' });

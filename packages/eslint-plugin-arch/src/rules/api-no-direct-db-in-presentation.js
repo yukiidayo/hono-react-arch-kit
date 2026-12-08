@@ -1,4 +1,4 @@
-import { isIn, reportOnImport } from './_helper.js';
+import { relPath, isIn, reportOnImport } from './_helper.js';
 
 const SOLUTION =
   'DB操作は application service + repository 経由にせよ。詳細: docs/rules/api-no-direct-db-in-presentation.md';
@@ -17,7 +17,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     if (!isIn(filename, 'src/presentation/')) return {};
     return {
       ImportDeclaration(node) {

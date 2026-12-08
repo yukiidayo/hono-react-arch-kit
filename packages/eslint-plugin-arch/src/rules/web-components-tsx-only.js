@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 import { basename } from 'node:path';
 
 const SOLUTION =
@@ -17,8 +18,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    if (!filename.includes('/components/')) return {};
+    const filename = relPath(context);
+    if (!filename.startsWith('app/') || !filename.includes('/components/')) return {};
     if (!filename.endsWith('.ts') || filename.endsWith('.tsx')) return {};
     const base = basename(filename);
     if (base === 'index.ts' || base.endsWith('.test.ts') || base.endsWith('.d.ts')) return {};

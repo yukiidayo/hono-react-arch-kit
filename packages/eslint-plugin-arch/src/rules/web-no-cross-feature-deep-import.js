@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   '他feature内部(model/api/hooks)を直接importせず、相手featureの公開 index.ts 経由にせよ。詳細: docs/rules/web-no-cross-feature-deep-import.md';
 
@@ -15,8 +16,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    const m = filename.match(/app\/features\/([^/]+)\//);
+    const filename = relPath(context);
+    const m = filename.match(/^app\/features\/([^/]+)\//);
     if (!m) return {};
     const self = m[1];
     return {

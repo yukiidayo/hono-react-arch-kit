@@ -1,4 +1,4 @@
-import { isIn, reportOnImport } from './_helper.js';
+import { relPath, isIn, reportOnImport } from './_helper.js';
 
 const SOLUTION =
   'modelは型・検証・業務ルールのみ置き、UI表示は components/pages へ、外部形式は dto/mappers へ分けよ。詳細: docs/rules/web-no-model-react-import.md';
@@ -17,7 +17,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     if (!isIn(filename, '/model/')) return {};
     if (!isIn(filename, 'app/features/')) return {};
     return {

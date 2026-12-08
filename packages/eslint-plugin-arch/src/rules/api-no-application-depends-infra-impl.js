@@ -1,4 +1,4 @@
-import { isIn, reportOnImport } from './_helper.js';
+import { relPath, isIn, reportOnImport } from './_helper.js';
 
 const SOLUTION =
   'domain/interfaces に契約を切り、DI container から infra 実装を注入せよ。詳細: docs/rules/api-no-application-depends-infra-impl.md';
@@ -20,7 +20,7 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
+    const filename = relPath(context);
     if (!isIn(filename, 'src/application/')) return {};
     return {
       ImportDeclaration(node) {

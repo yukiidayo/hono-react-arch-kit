@@ -1,3 +1,4 @@
+import { relPath } from './_helper.js';
 const SOLUTION =
   'template の lib/ は api-client, api-client-error, client-error, cn のみ許可。案件固有は必要な案件側で足せ。詳細: docs/rules/web-no-lib-bloat.md';
 
@@ -17,8 +18,8 @@ export default {
     schema: [],
   },
   create(context) {
-    const filename = context.filename.replace(/\\/g, '/');
-    const fileMatch = filename.match(/\/app\/lib\/([^/.]+)/);
+    const filename = relPath(context);
+    const fileMatch = filename.match(/^app\/lib\/([^/.]+)/);
     if (fileMatch && !ALLOWED.has(fileMatch[1])) {
       return {
         Program(node) {
