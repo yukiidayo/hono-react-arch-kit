@@ -28,7 +28,7 @@
     "eslint-plugin-arch": "file:../../packages/eslint-plugin-arch",
     "prettier": "^3.9.6",
     "typescript": "^5.9.2",
-    "vitest": "^4.1.11",
+    "vitest": "^5.1.2",
     "wrangler": "^4.103.0"
   }
 }
