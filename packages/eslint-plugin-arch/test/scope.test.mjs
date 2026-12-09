@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import plugin from '../src/index.js';
@@ -11,8 +12,16 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
 const inScope = (ruleName, filename) =>
   Object.keys(rules[ruleName].create({ filename, report: () => {} })).length > 0;
 
-const templateApi = (...parts) => join(repoRoot, 'templates', 'api', ...parts);
-const templateWeb = (...parts) => join(repoRoot, 'templates', 'web', ...parts);
+// templates/ を持つキットと apps/ を持つアプリの両方で同じテストを通す
+const firstExisting = candidates => candidates.map(path => join(repoRoot, path)).find(existsSync);
+const apiFixture = firstExisting([
+  'templates/api/src/application/services/TodoService.ts',
+  'apps/api/src/application/services/auth-service.ts',
+]);
+const webFixture = firstExisting([
+  'templates/web/app/features/todos/hooks/useTodoList.ts',
+  'apps/user/app/features/auth/hooks/useAuth.ts',
+]);
 
 const API_SERVICE = '/repo/src/application/services/TodoService.ts';
 const API_DOMAIN = '/repo/src/domain/entities/Todo.ts';
@@ -110,34 +119,11 @@ describe('スコープ判定', () => {
 
   // 実在するディレクトリでは最寄りの package.json をルートにする
   it('実パスではアプリの package.json を基準に判定する', () => {
-    assert.equal(
-      inScope(
-        'web-no-hooks-direct-http',
-        templateWeb('app', 'features', 'todos', 'hooks', 'useTodoList.ts'),
-      ),
-      true,
-    );
-    assert.equal(
-      inScope(
-        'api-no-application-depends-infra-impl',
-        templateApi('src', 'application', 'services', 'TodoService.ts'),
-      ),
-      true,
-    );
-    assert.equal(
-      inScope(
-        'common-no-deep-relative',
-        templateApi('src', 'application', 'services', 'TodoService.ts'),
-      ),
-      false,
-    );
-    assert.equal(
-      inScope(
-        'common-no-deep-relative',
-        templateWeb('app', 'features', 'todos', 'pages', 'TodoListPage.tsx'),
-      ),
-      true,
-    );
+    assert.ok(apiFixture && webFixture, 'フィクスチャが見つからない');
+    assert.equal(inScope('web-no-hooks-direct-http', webFixture), true);
+    assert.equal(inScope('api-no-application-depends-infra-impl', apiFixture), true);
+    assert.equal(inScope('common-no-deep-relative', apiFixture), false);
+    assert.equal(inScope('common-no-deep-relative', webFixture), true);
   });
 
   it('package.json を持たない仮想パスでも src/ と app/ の手前をルートにする', () => {
