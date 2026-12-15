@@ -22,7 +22,7 @@
     "create": "node scripts/create.mjs"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.4",
+    "@eslint/js": "^10.0.1",
     "eslint": "^9.39.4",
     "prettier": "^3.9.10",
     "typescript": "^5.9.2"
